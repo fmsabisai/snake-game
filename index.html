@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Snake</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-content: center;
+      justify-items: center; gap: 12px; background: #0b1220; color: #e8edf5;
+      font-family: system-ui, sans-serif;
+    }
+    .scores { display: flex; gap: 32px; font-size: 18px; }
+    canvas {
+      width: min(400px, 92vw); height: auto; border-radius: 8px;
+      touch-action: none; cursor: pointer;
+    }
+    p { margin: 0; font-size: 14px; color: #a9b4c6; text-align: center; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/brython@3.15.1/brython.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/brython@3.15.1/brython_stdlib.js"></script>
+</head>
+<body>
+  <div class="scores">
+    <span>Score: <b id="score">0</b></span>
+    <span>Best: <b id="best">0</b></span>
+  </div>
+  <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+  <p>Arrow keys or WASD to steer, space to pause. On a phone, swipe and tap.</p>
+  <script type="text/python" src="snake.py"></script>
+</body>
+</html>
