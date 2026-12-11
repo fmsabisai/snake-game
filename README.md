@@ -5,6 +5,10 @@ A Snake game in University of Namibia colours, written in Python.
 
 **Play:** https://fmsabisai.github.io/snake-game/
 
+Or scan this with your phone camera:
+
+<a href="https://fmsabisai.github.io/snake-game/"><img src="assets/unam-snake-qr.png" width="320" alt="QR code that opens UNAM Snake at fmsabisai.github.io/snake-game"></a>
+
 ## Controls
 
 - Arrow keys or WASD: steer
@@ -25,7 +29,7 @@ connection, because Brython loads from a CDN.
 
 - `snake.py`: the game, the light effects and the sounds
 - `index.html`, `style.css`: the page around it
-- `assets/`: the official UNAM logo
+- `assets/`: the official UNAM logo and the QR code card
 
 ## Brand notes
 
