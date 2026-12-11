@@ -1,25 +1,42 @@
-# Python Snake
+# UNAM Snake
 
-A small Snake game written in Python. [Brython](https://brython.info) runs the
-Python code directly in the browser, so there is nothing to install beyond
-Python itself.
+A Snake game in University of Namibia colours, written in Python.
+[Brython](https://brython.info) runs the Python code directly in the browser.
 
-## Play
+**Play:** https://fmsabisai.github.io/snake-game/
+
+## Controls
+
+- Arrow keys or WASD: steer
+- Space: start, pause, play again
+- M: sound on or off
+- Phone: swipe to steer, tap to pause
+
+## Run it on your computer
 
 ```
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Run that in this folder, then open http://localhost:8000. You need an internet
-connection the first time, because Brython loads from a CDN.
-
-## Controls
-
-- Arrow keys or WASD: steer
-- Space: start, pause, play again
-- Phone: swipe to steer, tap to start or pause
+connection, because Brython loads from a CDN.
 
 ## Files
 
-- `snake.py`: the game
-- `index.html`: the page that hosts it
+- `snake.py`: the game, the light effects and the sounds
+- `index.html`, `style.css`: the page around it
+- `assets/`: the official UNAM logo
+
+## Brand notes
+
+Based on the UNAM Brand Style Guide.
+
+- **Logo:** the official primary lock-up, unaltered, on white, 84px wide, placed
+  top centre (top right on a phone held sideways).
+- **Colour:** red `#E11B22` (sampled from the logo file), yellow `#FEC017`,
+  Cool Gray 9 `#6D6F71`. No tints of the red.
+- **Type:** Century Gothic, then Arial, the guide's fonts for electronic media.
+  Avalon, Palatino Linotype Italic and Gotham Book are used where a licensed
+  copy is available; the font files are not part of this repository.
+
+The UNAM name and logo belong to the University of Namibia.
