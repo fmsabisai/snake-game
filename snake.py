@@ -169,6 +169,7 @@ class Game:
         self.state = "ready"
         self.cols = 0
         self.last_frame = None
+        self.pad = None  # USB controllers, set up once the game exists
         self.fit()
         self.reset()
         document["best"].text = str(self.best)
@@ -345,6 +346,8 @@ class Game:
     def frame(self, now):
         dt = min(100, now - self.last_frame) if self.last_frame else 0
         self.last_frame = now
+        if self.pad:
+            self.pad.poll()
         if self.state == "running":
             self.waited += dt
             while self.state == "running" and self.waited >= self.delay():
@@ -463,6 +466,86 @@ def on_pointer_up(event):
     swipe = None
 
 
+# USB game controllers and joysticks, read through the browser's Gamepad API.
+
+DEAD = 0.5  # how far a stick must lean before it counts
+
+# Pads with the browser's standard layout: Xbox, PlayStation, most USB pads.
+STANDARD = {0: "go", 1: "go", 2: "go", 3: "go", 8: "sound", 9: "start",
+            12: UP, 13: DOWN, 14: LEFT, 15: RIGHT}
+# Simple USB joysticks report no layout: their buttons play, Start pauses.
+GENERIC = {0: "go", 1: "go", 2: "go", 3: "go", 8: "sound", 9: "start"}
+# A hat switch on a generic joystick shows up as axis 9, in eight steps from
+# up, going clockwise. The diagonals in between are left alone.
+HAT = (UP, None, RIGHT, None, DOWN, None, LEFT, None)
+
+
+class Pad:
+    """Reads every connected controller once a frame."""
+
+    def __init__(self, game):
+        self.game = game
+        self.held = set()  # what was pressed last frame
+        self.seen = set()  # controllers connected last frame
+
+    def read(self):
+        held, seen = set(), set()
+        if not hasattr(window.navigator, "getGamepads"):
+            return held, seen
+        for gp in window.navigator.getGamepads():
+            if not gp or not gp.connected:
+                continue
+            seen.add(gp.index)
+            names = STANDARD if gp.mapping == "standard" else GENERIC
+            buttons, axes = gp.buttons, gp.axes
+            for i, name in names.items():
+                if i < len(buttons) and buttons[i].pressed:
+                    held.add(name)
+            # The stick counts in whichever direction it leans most.
+            x = axes[0] if len(axes) > 0 else 0
+            y = axes[1] if len(axes) > 1 else 0
+            if max(abs(x), abs(y)) > DEAD:
+                if abs(x) >= abs(y):
+                    held.add(LEFT if x < 0 else RIGHT)
+                else:
+                    held.add(UP if y < 0 else DOWN)
+            if gp.mapping != "standard" and len(axes) > 9 and -1.1 < axes[9] < 1.1:
+                way = HAT[round((axes[9] + 1) * 3.5) % 8]
+                if way:
+                    held.add(way)
+        return held, seen
+
+    def poll(self):
+        held, seen = self.read()
+        if seen != self.seen:
+            if not seen:
+                self.game.pause()  # unplugged mid-game
+            document.body.classList.toggle("has-pad", bool(seen))
+            self.seen = seen
+        new = held - self.held
+        self.held = held
+        game = self.game
+        ways = [w for w in (UP, DOWN, LEFT, RIGHT) if w in new]
+        if "sound" in new:
+            game.sound.toggle()
+        if game.state == "running":
+            if "start" in new:
+                game.action()  # pause
+            elif ways:
+                game.turn(ways[0])
+            return
+        # On the panel, Start or any face button plays or resumes; a
+        # direction starts a new game, as the arrow keys do. After a game
+        # ends, wait until the panel is up.
+        if game.state in ("over", "won") and document["panel"].hidden:
+            return
+        if new & {"start", "go"} or (ways and game.state == "ready"):
+            game.action()
+            if ways and game.state == "running":
+                game.turn(ways[0])
+
+
+game.pad = Pad(game)
 document.bind("keydown", on_key)
 document["play"].bind("click", game.action)
 document["sound"].bind("click", on_sound)

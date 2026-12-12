@@ -16,6 +16,20 @@ Or scan this with your phone camera:
 - M: sound on or off
 - Phone: swipe to steer, tap to pause
 
+### USB game controllers and joysticks
+
+Plug in a controller and press any button.
+
+- Stick or D-pad: steer
+- Start: start, pause, resume
+- A, B, X, Y (or any of the first four buttons): start or resume
+- Back / Select: sound on or off
+
+Xbox, PlayStation and most modern USB pads work this way. A simpler USB
+joystick steers with its stick or hat switch. Unplugging the controller pauses
+the game. Browsers only start sending a controller's input after one of its
+buttons is pressed while the page is open.
+
 ## Run it on your computer
 
 ```
